@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 50vw;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.letter-image {
+    max-width: 300px;
+    max-height: 375px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 10;
+    position: relative;
+}
+
+.kuromi-stamp {
+    position: absolute;
+    top: 15%;
+    right: 10%;
+    width: 60px;
+    height: auto;
+    z-index: 11;
+    pointer-events: none;
+    transform: rotate(-15deg);
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.letter-image:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.letter-wrapper:hover .kuromi-stamp {
+    transform: rotate(-12deg) scale(1.1);
+}
+
+.letter-image.clicked {
+    animation: letterClick 0.5s ease forwards;
+}
+
+.letter-transition {
+    animation: letterTransition 0.6s ease forwards;
+}
+
+@keyframes letterClick {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(0.9) rotate(-5deg);
+    }
+    100% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+@keyframes letterTransition {
+    0% {
+        transform: scale(0) rotate(10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(-2deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes stampFade {
+    0% {
+        opacity: 1;
+        transform: rotate(-15deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(-20deg) scale(0.8);
+    }
+}
+
+.letter-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    overflow-y: auto;
+}
+
+.letter-content.show {
+    display: flex;
+    opacity: 1;
+}
+
+.letter-paper {
+    width: 90%;
+    max-width: 700px;
+    min-height: 450px;
+    position: relative;
+    animation: letterReveal 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.open-letter-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 2;
+}
+
+.letter-page.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 450px;
+    z-index: 2;
+    max-height: 75%;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+@keyframes letterReveal {
+    from {
+        transform: scale(0.5) rotateY(90deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #eecbff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: #d4ffea;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.letter-text p {
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333;
+    text-align: left;
+}
+
+/* Page Navigation */
+.page-navigation {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+.nav-btn {
+    background: #eecbff;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    line-height: 1;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #d4ffea;
+    transform: scale(1.1);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    min-width: 60px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .letter-image {
+        max-width: 250px;
+        max-height: 300px;
+    }
+    
+    .kuromi-stamp {
+        width: 40px;
+        top: 12%;
+        right: 8%;
+    }
+    
+    .letter-paper {
+        width: 95%;
+        min-height: 400px;
+    }
+    
+    .letter-text {
+        width: 80%;
+        max-height: 70%;
+    }
+    
+    .letter-text p {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+    
+    .page-navigation {
+        bottom: 20px;
+        gap: 15px;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 28px;
+    }
+    
+    .page-indicator {
+        font-size: 14px;
+        padding: 6px 12px;
+        min-width: 50px;
+    }
+}
+
